@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "CustomPlatform": {
+      "title": "CustomPlatform",
+      "description": "Permanent study platform added by Admin via URL and icon (cannot be deleted once created).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the platform",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Optional short subtitle or category",
+          "maxLength": 100
+        },
+        "url": {
+          "type": "string",
+          "description": "Target URL opened inside platform viewer",
+          "minLength": 4,
+          "maxLength": 500
+        },
+        "iconUrl": {
+          "type": "string",
+          "description": "Image URL or compressed data URL for platform icon",
+          "minLength": 4,
+          "maxLength": 200000
+        },
+        "openMode": {
+          "type": "string",
+          "enum": ["in_app", "same_tab"],
+          "description": "Whether clicking the platform opens inside the app or in the same tab"
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "Admin UID who added the platform",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        }
+      },
+      "required": ["name", "url", "iconUrl", "createdBy", "createdAt"]
+    },
+    "CarouselBanner": {
+      "title": "CarouselBanner",
+      "description": "16:9 promotional carousel banner managed by Admin (add & delete).",
+      "type": "object",
+      "properties": {
+        "imageUrl": {
+          "type": "string",
+          "description": "16:9 image URL or compressed data URL",
+          "minLength": 4,
+          "maxLength": 350000
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional banner caption",
+          "maxLength": 100
+        },
+        "linkUrl": {
+          "type": "string",
+          "description": "Optional click destination URL",
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "Admin UID who added the banner",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        }
+      },
+      "required": ["imageUrl", "createdBy", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Admin-published post or poll with real-time user votes and emoji reactions.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Post headline or poll question",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "body": {
+          "type": "string",
+          "description": "Optional post message body",
+          "maxLength": 2000
+        },
+        "isPoll": {
+          "type": "boolean",
+          "description": "Whether this post contains interactive poll options"
+        },
+        "options": {
+          "type": "array",
+          "description": "Immutable list of poll option descriptors {id, label}"
+        },
+        "optionVotes": {
+          "type": "object",
+          "description": "Map of optionId to integer vote count"
+        },
+        "totalVotes": {
+          "type": "number",
+          "description": "Total number of poll votes"
+        },
+        "reactionCounts": {
+          "type": "object",
+          "description": "Map of emoji to integer reaction count"
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Display date label e.g. 7 Dec 2026",
+          "maxLength": 40
+        },
+        "timeLabel": {
+          "type": "string",
+          "description": "Display time label e.g. 11:54",
+          "maxLength": 20
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "Admin UID who created the post",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        }
+      },
+      "required": ["title", "isPoll", "optionVotes", "totalVotes", "reactionCounts", "dateLabel", "timeLabel", "createdBy", "createdAt"]
+    },
+    "PrivateComment": {
+      "title": "PrivateComment",
+      "description": "Private student feedback comment on a post, readable only by Admin.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "description": "Target post document ID",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "postTitle": {
+          "type": "string",
+          "description": "Snapshot of target post title",
+          "maxLength": 300
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Student display name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "text": {
+          "type": "string",
+          "description": "Private comment content",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "timeLabel": {
+          "type": "string",
+          "description": "Display time string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp"
+        }
+      },
+      "required": ["postId", "authorName", "text", "timeLabel", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global app configuration controlled by Admin (Telegram popup, pinned banner, hub badge).",
+      "type": "object",
+      "properties": {
+        "telegramTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "telegramDescription": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "telegramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "telegramPopupEnabled": {
+          "type": "boolean"
+        },
+        "pinnedText": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pinnedUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "hubBadgeText": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["telegramTitle", "telegramUrl", "telegramPopupEnabled", "pinnedText", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/custom_platforms/{platformId}": {
+      "schema": { "$ref": "#/entities/CustomPlatform" },
+      "description": "Permanent admin-added platforms visible to all users in real time; delete strictly forbidden."
+    },
+    "/carousel_banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/CarouselBanner" },
+      "description": "Admin-managed 16:9 carousel banners visible to all users in real time."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Admin-published posts and polls with real-time student votes and emoji reactions."
+    },
+    "/private_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PrivateComment" },
+      "description": "Private comments submitted by students, readable and deletable only by Admin."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global GB STUDY app configuration document."
+    },
+    "/admins/{uid}": {
+      "schema": "string",
+      "description": "Optional explicit admin allowlist documents."
+    }
+  }
+}
